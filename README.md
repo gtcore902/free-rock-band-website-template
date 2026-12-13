@@ -60,3 +60,7 @@ git checkout -b newfeature
 git commit -am 'your feature'
 git push origin newfeature
 ```
+
+## :page_facing_up: License
+
+This project is licensed under the [MIT License](./LICENSE) : free to use, modify and distribute, for personal or commercial projects.
