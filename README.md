@@ -7,7 +7,7 @@
   <img width="300" height="500" src="./img/screenshots/mobile.png" alt="Illustrations web page mobile">
 </p>
 <p align="center">
-  <img width="300" height="500" src="./img/screenshots//mobile-menu.png" alt="Illustrations web page mobile menu">
+  <img width="300" height="500" src="./img/screenshots/mobile-menu.png" alt="Illustrations web page mobile menu">
 </p>
 
 
@@ -18,26 +18,30 @@
 ### How to ?
 
 :one:
+
 ```
 mkdir <your directory>
 git clone https://github.com/gtcore902/free-rock-band-website-template.git
 ```
 
 :two: Updates in 'index.html' :
+
 * 'alt' attributes for img tags
 * input your band name in place of < your band name here >
 * your band name in h1 / h2 tags
 * your clip and clip name in video tag
 
-:three: Update 'mainFunctions.js' file to input email address (line 55 / 56).
+:three: Update 'mainFunctions.js' file to input email address (line 62 / 63).
 
 :four: To update yours social network accounts, modify lines 316 / 322 / 326 in the same file.
 
 :five: Then you need to update these variables in 'sendFormContact.php' in your code editor to use form sections:
-* $texte = "your site name" (line 11)
-* $destinataire = "your email"
-* $objet = "your band name"
-* line 19 = "email from to send form" (you can choose any)
+
+* $text = "your site name" (line 11)
+* $recipient = "your email"
+* $object = "your band name"
+* $recipient = "input your email here"
+* $object = "input your domain name here"
 * $conf = "yours smtp informations"
 
 :six: Do the same actions in 'sendFormSubscription.php' file.
@@ -48,6 +52,7 @@ Deploy this code on your server.
 ### :sunglasses: Want to contribute :question:
 
 Fork this repository :stuck_out_tongue_winking_eye:
+
 ```
 mkdir <your directory>
 git clone https://github.com/gtcore902/free-rock-band-website-template.git
