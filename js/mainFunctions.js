@@ -96,18 +96,15 @@ window.addEventListener('load', function () {
 	}
 });
 
-// Manage video
-document.querySelector('video')?.addEventListener('click', function (event) {
-	event.preventDefault();
-	document.getElementById('tucoVideo')?.play();
-});
-
 // Manage form validations
 document.addEventListener('DOMContentLoaded', function () {
-	const validateField = (selector, validationFn, message) => {
+	const validateField = (selector, helpSelector, validationFn, message) => {
 		const field = document.querySelector(selector);
-		const helpField = document.querySelector(`#help${selector.substring(1)}`);
-		field?.addEventListener('blur', function () {
+		const helpField = document.querySelector(helpSelector);
+		if (!field || !helpField) {
+			return;
+		}
+		field.addEventListener('blur', function () {
 			if (!validationFn(field.value)) {
 				helpField.textContent = message;
 				helpField.style.display = 'block';
@@ -117,11 +114,12 @@ document.addEventListener('DOMContentLoaded', function () {
 		});
 	};
 	
-	validateField('#name', val => val.length < 50, '50 characters max');
-	validateField('#telephone', val => /^[0][1-7][0-9]{8}$/.test(val.replace(/ /g, '')), 'Incorrect phone number');
-	validateField('#mail', val => /^[a-z0-9._-]+@[a-z0-9.-]+\.[a-z]{2,6}$/.test(val), 'Incorrect email address');
-	validateField('#checkRobot', val => val === '7', 'Incorrect result of the operation');
-	validateField('#message', val => val.length < 3000, 'Your message must not exceed 3000 characters');
+	validateField('#name', '#helpName', val => val.trim().length > 0 && val.length <= 50, 'Name required (50 characters max)');
+	// Optional field: empty is valid, otherwise an international format (+33 6 12 34 56 78, (555) 123-4567...)
+	validateField('#telephone', '#helpTel', val => val.trim() === '' || /^\+?[0-9 .()-]{6,20}$/.test(val.trim()), 'Incorrect phone number');
+	validateField('#mail', '#helpMail', val => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val.trim()), 'Incorrect email address');
+	validateField('#checkRobot', '#helpRobot', val => val.trim() === '7', 'Incorrect result of the operation');
+	validateField('#message', '#helpMessage', val => val.length <= 3000, 'Your message must not exceed 3000 characters');
 });
 
 // Contact form
