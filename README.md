@@ -24,27 +24,41 @@ mkdir <your directory>
 git clone https://github.com/gtcore902/free-rock-band-website-template.git
 ```
 
-:two: Updates in 'index.html' :
+:two: Edit **`config.js`** (at the root of the project) with your band information:
 
-* 'alt' attributes for img tags
-* input your band name in place of < your band name here >
-* your band name in h1 / h2 tags
-* your clip and clip name in video tag
+```js
+window.SITE_CONFIG = {
+	bandName: 'Your Band Name',
+	slogan: 'Rock shows',
+	city: 'New York',
+	foundedYear: '2020',
+	pageTitle: 'Your Band Name - Official website',
+	pageDescription: 'Official website of Your Band Name: shows, music and contact.',
+	contactEmail: { name: 'contact', domain: 'yourbandname.com' },
+	social: { facebook: 'https://facebook.com/', instagram: 'https://www.instagram.com/' },
+	clipName: 'Your clip name here',
+	copyrightYear: '2020'
+};
+```
 
-:three: Update 'mainFunctions.js' file to input email address (line 62 / 63).
+These values are automatically injected into the page (titles, texts, `alt` attributes, email, social links).
 
-:four: To update yours social network accounts, modify lines 316 / 322 / 326 in the same file.
+:three: Edit **`datas/config.php`** to set up the contact and newsletter forms (server side, never visible to visitors):
 
-:five: Then you need to update these variables in 'sendFormContact.php' in your code editor to use form sections:
+```php
+return [
+    'site_name' => 'yourbandname.com',
+    'recipient' => 'contact@yourbandname.com', // receives the form messages
+    'from' => 'form@yourbandname.com',         // sender address
+    'smtp_host' => '',                          // optional (Windows servers only)
+];
+```
 
-* $text = "your site name" (line 11)
-* $recipient = "your email"
-* $object = "your band name"
-* $recipient = "input your email here"
-* $object = "input your domain name here"
-* $conf = "yours smtp informations"
+:four: Update the content that is specific to your band directly in 'index.html':
 
-:six: Do the same actions in 'sendFormSubscription.php' file.
+* band biography, members (names, instruments, photos)
+* show dates
+* your clip in the video tag
 
 That's all:exclamation:
 Deploy this code on your server.
