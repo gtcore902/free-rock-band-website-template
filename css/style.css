@@ -1,3 +1,46 @@
+/* ==========================================================================
+   Design tokens: edit these variables to change the look of the whole site
+   Font sizes use rem + clamp() so they scale with the screen AND with the
+   visitor's browser zoom / text size settings (WCAG 1.4.4).
+   ========================================================================== */
+:root {
+	/* Colors (contrast ratios checked against --color-bg) */
+	--color-bg: #1A1B1D;
+	--color-surface: #232428;    /* form fields */
+	--color-text: #FEFEFE;       /* 15.4:1 */
+	--color-muted: #9fa0ac;      /* 6.6:1 */
+	--color-accent: #F4591E;     /* 5.2:1, use dark text on it */
+	--color-border: #75767f;     /* 3.8:1, visible field borders */
+	--color-line: #3a3b40;       /* decorative separators */
+
+	/* Typography */
+	--font-family: "Lato", sans-serif;
+	--fs-small: 0.875rem;
+	--fs-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+	--fs-lead: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+	--fs-h2: clamp(1.75rem, 1.35rem + 1.75vw, 2.75rem);
+	--fs-slogan: clamp(1.25rem, 0.9rem + 2vw, 2.5rem);
+	--fs-hero: clamp(2.5rem, 1.25rem + 6vw, 6rem);
+	--lh-body: 1.7;
+	--lh-tight: 1.2;
+
+	/* Spacing scale */
+	--space-1: 0.5rem;
+	--space-2: 0.75rem;
+	--space-3: 1rem;
+	--space-4: 1.5rem;
+	--space-5: 2rem;
+	--space-6: 3rem;
+	--space-7: 4rem;
+	--section-space: clamp(3rem, 2rem + 3.5vw, 5rem);
+	--content-max: 68rem;
+	--gutter: max(1.25rem, calc((100% - var(--content-max)) / 2));
+
+	/* Components */
+	--radius: 0.5rem;
+	--field-height: 3rem; /* 48px touch target */
+}
+
 html {
 	scroll-behavior: smooth;
 }
@@ -9,13 +52,13 @@ html {
 }
 
 ::-moz-selection {
-	background-color: #F4591E;
-	color: white;
+	background-color: var(--color-accent);
+	color: var(--color-bg);
 }
 
 ::selection {
-	background-color: #F4591E;
-	color: white;
+	background-color: var(--color-accent);
+	color: var(--color-bg);
 }
 
 a {
@@ -24,17 +67,35 @@ a {
 }
 
 body {
-	font-family: "Lato", sans-serif;
-	color: #FEFEFE;
-	font-size: 16px;
-	background-color: #1A1B1D;
+	font-family: var(--font-family);
+	font-size: var(--fs-body);
+	line-height: var(--lh-body);
+	color: var(--color-text);
+	background-color: var(--color-bg);
 }
 
+/* Visually hidden but still read by screen readers */
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* ==========================================================================
+   Header: share buttons and menu
+   ========================================================================== */
 .shareBtn {
 	position: absolute;
 	top: 5%;
 	left: 5%;
 	display: flex;
+	z-index: 2;
 }
 
 .elementBtn {
@@ -58,8 +119,8 @@ body {
 	right: 5%;
 	width: 50px;
 	height: 50px;
-	background-color: #F4591E;
-	border: solid 2px #F4591E;
+	background-color: var(--color-accent);
+	border: solid 2px var(--color-accent);
 	border-radius: 50%;
 	cursor: pointer;
 	z-index: 3;
@@ -75,7 +136,7 @@ body {
 	left: 25%;
 	height: 1px;
 	transform-origin: left;
-	background-color: #1A1B1D;
+	background-color: var(--color-bg);
 }
 
 .menu .line1 {
@@ -118,8 +179,8 @@ body {
 	right: 5%;
 	width: 50px;
 	height: 50px;
-	background-color: #1A1B1D;
-	border: solid 2px #F4591E;
+	background-color: var(--color-bg);
+	border: solid 2px var(--color-accent);
 	border-radius: 50%;
 	cursor: pointer;
 	transition: all ease-in-out 100ms;
@@ -147,7 +208,7 @@ body {
 
 .ss-menu:hover,
 .ss-menu:focus-visible {
-	background-color: #F4591E;
+	background-color: var(--color-accent);
 	transition: all ease-in-out 100ms;
 }
 
@@ -224,7 +285,7 @@ a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
-	outline: 2px solid #FEFEFE;
+	outline: 2px solid var(--color-text);
 	outline-offset: 3px;
 }
 
@@ -251,11 +312,13 @@ textarea:focus-visible {
 	}
 }
 
-/* Legal notice page (legal-notice.html) */
+/* ==========================================================================
+   Legal notice page (legal-notice.html)
+   ========================================================================== */
 .legal {
-	max-width: 900px;
+	max-width: 56rem;
 	margin: 0 auto;
-	padding: 50px 5%;
+	padding: var(--space-7) var(--space-4);
 }
 
 .legal h1 {
@@ -265,59 +328,85 @@ textarea:focus-visible {
 	opacity: 1;
 	-webkit-animation: none;
 	animation: none;
-	font-size: 2.5rem;
+	font-size: var(--fs-h2);
 	text-align: left;
 	text-shadow: none;
 }
 
 .legal h2 {
-	color: #F4591E;
+	color: var(--color-accent);
 	font-size: 1.5rem;
-	margin-top: 40px;
+	margin-top: var(--space-6);
 }
 
 .legal p {
-	margin: 20px 0;
+	margin: var(--space-3) 0;
 }
 
 .legal a {
-	color: #F4591E;
+	color: var(--color-accent);
 	text-decoration: underline;
 }
 
+/* ==========================================================================
+   Sections layout
+   ========================================================================== */
 section {
-	min-height: 80vh;
-	padding: 50px 15% 50px 15%;
-	background-color: #1A1B1D;
+	padding: var(--section-space) var(--gutter);
+	background-color: var(--color-bg);
+}
+
+h2 {
+	font-size: var(--fs-h2);
+	line-height: var(--lh-tight);
 }
 
 .separator {
-	width: 20vw;
-	height: 2px;
-	margin-top: 50px;
-	margin-bottom: 50px;
-	background-color: #F4591E;
+	width: 4rem;
+	height: 3px;
+	margin: var(--space-3) 0 var(--space-6);
+	background-color: var(--color-accent);
 }
 
+p {
+	color: var(--color-muted);
+}
+
+/* Lead text: next show, quotes, contact details */
+.hardLight {
+	font-size: var(--fs-lead);
+	line-height: 1.35;
+	font-weight: 700;
+	text-align: center;
+	max-width: 40ch;
+	margin: 0 auto;
+}
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
 .mainView {
 	position: relative;
 	min-height: 100vh;
+	min-height: 100svh;
 	max-height: 100vh;
-	color: #9fa0ac;
+	padding: 0;
+	color: var(--color-muted);
 	background: transparent url("../img/bcc-free-template-rock-hard.jpg") center / cover no-repeat;
 }
 
 h1 {
 	position: absolute;
 	text-align: center;
-	width: 80%;
+	width: 90%;
 	left: 50%;
 	transform: translateX(-50%);
-	bottom: 20%;
-	font-size: 7vh;
+	bottom: 22%;
+	font-size: var(--fs-hero);
+	line-height: 1.05;
 	font-weight: 900;
-	color: #FEFEFE;
-	text-shadow: 0 2px 10px #1A1B1D;
+	color: var(--color-text);
+	text-shadow: 0 2px 10px var(--color-bg);
 	text-transform: uppercase;
 	opacity: 0;
 	-webkit-animation: opacity 2s cubic-bezier(0.17, 0.67, 0.14, 0.97) both;
@@ -344,20 +433,16 @@ h1 {
 	}
 }
 
-h2 {
-	font-size: 2rem;
-}
-
 h2#slogan {
 	position: absolute;
 	text-align: center;
-	width: 80%;
+	width: 90%;
 	left: 50%;
-	bottom: 10%;
-	font-size: 5vh;
-	font-weight: 600;
-	color: #F4591E;
-	text-shadow: 0 2px 10px #1A1B1D;
+	bottom: 12%;
+	font-size: var(--fs-slogan);
+	font-weight: 700;
+	color: var(--color-accent);
+	text-shadow: 0 2px 10px var(--color-bg);
 	opacity: 0;
 	transform: translateY(-45px);
 	-webkit-animation: slideY 2s cubic-bezier(0.17, 0.67, 0.14, 0.97) both;
@@ -388,40 +473,74 @@ h2#slogan {
 	}
 }
 
-p {
-	color: #9fa0ac;
-	line-height: 30px;
-	margin: 50px 0 50px 0;
+/* ==========================================================================
+   Next show & music
+   ========================================================================== */
+.ss-nextShow, .ss-music {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	gap: var(--space-5);
 }
 
-p.miniPara {
-	color: #FEFEFE;
-	line-height: 30px;
-	margin: 0;
+p.pink {
+	color: var(--color-accent);
+	font-size: 0.9375rem;
+	text-transform: uppercase;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	transition: all 250ms cubic-bezier(0, 0.69, 0.46, 0.95);
 }
 
-.hardLight {
-	font-size: 3vh;
-	line-height: 40px;
-	font-weight: 900;
-	text-align: center;
-	width: 70%;
-	margin: 70px auto 70px auto;
+p.pink a {
+	display: inline-block;
+	padding: var(--space-1) 0; /* bigger touch target */
+}
+
+p.pink:hover {
+	transform: translateX(5px);
+	transition: all 250ms cubic-bezier(0, 0.69, 0.46, 0.95);
+}
+
+#bandVideo {
+	display: block;
+	width: 100%;
+	max-width: 50rem;
+	height: auto;
+	border-radius: var(--radius);
+	background-color: #1E0E18;
+	cursor: pointer;
+}
+
+/* ==========================================================================
+   Band
+   ========================================================================== */
+.band .hardLight {
+	margin-bottom: var(--space-6);
+}
+
+/* Long text stays readable: about 70 characters per line */
+.band p:not(.hardLight) {
+	max-width: 70ch;
+	margin: 0 auto;
 }
 
 .imgContent {
 	display: flex;
 	flex-wrap: wrap;
-	justify-content: space-around;
-	align-items: center;
-	margin: auto;
-	width: 80%;
+	justify-content: center;
+	gap: var(--space-6) var(--space-7);
+	margin-top: var(--space-7);
 }
 
 .imgContent .card {
+	position: relative;
 	display: flex;
 	flex-direction: column;
-	justify-content: center;
+	align-items: center;
+	width: 100%;
+	max-width: 15.625rem;
 }
 
 .imgContent .card p {
@@ -431,8 +550,14 @@ p.miniPara {
 }
 
 .imgContent .card p:first-of-type {
-	font-size: 1.3rem;
-	color: #FEFEFE;
+	font-size: 1.25rem;
+	font-weight: 700;
+	color: var(--color-text);
+	margin-top: var(--space-3);
+}
+
+.imgContent .card p:last-of-type {
+	font-size: 0.9375rem;
 }
 
 /* Instagram overlay, only on cards that have a link (see config.js members) */
@@ -442,13 +567,11 @@ p.miniPara {
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	border-radius: 15px;
 	top: 0;
 	left: 0;
-	margin: 15px auto;
 	width: 100%;
-	max-width: 250px;
-	height: 250px;
+	aspect-ratio: 1;
+	border-radius: 15px;
 	opacity: 0;
 	background-color: rgba(244, 89, 30, 0.7);
 	z-index: 2;
@@ -462,226 +585,190 @@ p.miniPara {
 }
 
 .imgContent img {
+	display: block;
 	position: relative;
 	width: 100%;
 	height: auto;
-	max-width: 250px;
-	margin: 15px auto;
 	border-radius: 15px;
 }
 
-p.miniTitle {
-	font-size: 4vh;
-	line-height: 40px;
-	font-weight: 900;
-	text-align: center;
-	color: white;
-	width: 100%;
-	margin: 0 0 20px;
-}
-
-p.pink {
-	color: #F4591E;
-	text-transform: uppercase;
-	font-weight: 700;
-	letter-spacing: 1px;
-	cursor: pointer;
-	transition: all 250ms cubic-bezier(0, 0.69, 0.46, 0.95);
-}
-
-p.pink:hover {
-	transform: translateX(5px);
-	transition: all 250ms cubic-bezier(0, 0.69, 0.46, 0.95);
-}
-
-#bandVideo {
-	width: 640px;
-	background-color: #1E0E18;
-	cursor: pointer;
-}
-
+/* ==========================================================================
+   Shows table
+   ========================================================================== */
 .date table {
-	margin: 70px 0;
 	width: 100%;
-	border-spacing: 0;
+	border-collapse: collapse;
 }
 
 .date table td {
-	border-bottom: solid 1px #9fa0ac;
-	color: #9fa0ac;
-	padding-top: 10px;
-	padding-bottom: 10px;
+	padding: var(--space-3) var(--space-2);
+	border-bottom: solid 1px var(--color-line);
+	color: var(--color-muted);
+	vertical-align: middle;
+}
+
+.date table tr:first-child td {
+	border-top: solid 1px var(--color-line);
+}
+
+.date table td:first-of-type {
+	width: 9rem;
+	padding-left: 0;
+	color: var(--color-text);
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+/* "No upcoming show" message */
+.date table td:only-child {
+	width: auto;
+	white-space: normal;
+	font-weight: 400;
+	color: var(--color-muted);
+}
+
+.date table td:last-of-type:not(:first-of-type) {
+	padding-right: 0;
+	text-align: right;
+	white-space: nowrap;
 }
 
 .date table td a {
 	display: inline-block;
-	width: auto;
-	height: auto;
-	margin: 0;
-	padding: 0;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+	transition: all 250ms cubic-bezier(0, 0.69, 0.46, 0.95);
 }
 
 .date table td a:hover {
-	transform: translateX(5px);
-	transition: all 250ms cubic-bezier(0, 0.69, 0.46, 0.95);
-}
-
-.date table td:first-of-type {
-	color: white;
-}
-
-.date table td:nth-of-type(even) {
-	padding-left: 7px;
+	color: var(--color-accent);
 }
 
 .date table span {
-	color: white;
-	font-size: 16px;
+	color: var(--color-text);
+	font-weight: 700;
 	text-transform: uppercase;
-	letter-spacing: 1px;
+	letter-spacing: 0.05em;
 }
 
-.ss-nextShow, .ss-music {
+/* ==========================================================================
+   Forms (shared)
+   ========================================================================== */
+.field {
 	display: flex;
 	flex-direction: column;
-	justify-content: center;
-	align-items: center;
-	height: 70vh;
+	gap: var(--space-1);
+	text-align: left;
 }
 
-footer {
-	background-color: #F4591E;
-	min-height: 15vh;
+.field label,
+.field legend {
+	font-weight: 700;
+	color: var(--color-text);
 }
 
-.contact p {
-	text-align: center;
+.required {
+	color: var(--color-accent);
 }
 
-section.blocNewsletter {
-	min-height: inherit;
-	text-align: center;
-	padding: 150px 15%;
-	background: url("../img/background-newsletter.jpg") 50% 40%;
-	background-size: cover;
+.optional {
+	font-weight: 400;
+	color: var(--color-muted);
 }
 
-form.newsletterForm input {
-	color: #1A1B1D;
-	padding: 15px;
-	border: none;
-	margin: 0;
-	outline: none;
-}
-
-form.newsletterForm input[type=email] {
-	color: #1A1B1D;
-	border: solid #1A1B1D 3px;
-	width: 50%;
-	border-radius: 999px 0 0 999px;
-}
-
-form.newsletterForm label[for=checkRobotNews] {
-	color: #9fa0ac;
-}
-
-form.newsletterForm #hideNews {
-	display: none;
-	margin: 10px 0;
-}
-
-form.newsletterForm #hideNews input {
-	border-radius: 999px;
-	font-size: 0.9rem;
-	background-color: #FEFEFE;
-}
-
-form.newsletterForm input[type=submit] {
-	text-transform: uppercase;
-	border: solid #1A1B1D 3px;
-	background-color: white;
-	border-radius: 999px;
-	margin-left: -25px;
-	cursor: pointer;
-	transition: all 250ms cubic-bezier(0, 0.69, 0.46, 0.95);
-}
-
-form.newsletterForm input[type=submit]:hover {
-	transition: all 250ms cubic-bezier(0, 0.69, 0.46, 0.95);
-	color: #F4591E;
-	transform: translateX(5px);
-}
-
-.contactForm {
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	align-items: center;
-}
-
-.contactForm input, .contactForm textarea {
-	color: #1A1B1D;
-	padding: 15px;
-	width: 70%;
-	border: none;
-	margin: 15px 0 15px 0;
-	font-family: inherit;
-	outline: none;
-}
-
-.contactForm input {
-	border-radius: 999px;
-}
-
-.contactForm label, .contactForm p.labelP {
-	color: white;
-	font-size: 3vh;
-	font-weight: 900;
-}
-
-.contactForm p.labelP {
-	margin: 20px auto;
+.newsletterForm input,
+.contactForm input:not([type=radio]),
+.contactForm textarea {
+	width: 100%;
+	min-height: var(--field-height);
+	padding: var(--space-2) var(--space-3);
+	font: inherit;
+	font-size: 1rem; /* 16px minimum: prevents the automatic zoom on iOS */
+	color: var(--color-text);
+	background-color: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius);
+	transition: border-color 150ms ease-in-out;
 }
 
 .contactForm textarea {
-	border-radius: 5px;
+	resize: vertical;
+	min-height: 9rem;
 }
 
-.contactForm input[type=submit] {
-	text-transform: uppercase;
-	letter-spacing: 0.2rem;
-	font-size: 2vh;
-	cursor: pointer;
-	transition: all ease-in-out 250ms;
-	background-color: white;
+.newsletterForm input:hover,
+.contactForm input:not([type=radio]):hover,
+.contactForm textarea:hover {
+	border-color: var(--color-muted);
 }
 
-.contactForm input[type=submit]:hover {
-	transform: scaleX(0.8);
-	letter-spacing: 0.8rem;
-	transition: all ease-in-out 250ms;
-	color: white;
-	background-color: #F4591E;
+.newsletterForm input:focus,
+.contactForm input:not([type=radio]):focus,
+.contactForm textarea:focus {
+	border-color: var(--color-accent);
 }
 
-.contactForm .inscriptionCheck {
-	display: flex;
-	align-items: center;
-	margin: 10px 0;
+/* Invalid fields, set by js/mainFunctions.js */
+[aria-invalid=true] {
+	border-color: var(--color-accent) !important;
 }
 
-.contactForm .inscriptionCheck input[type=radio] {
-	margin: 0 10px;
-	width: 10px;
+::placeholder {
+	color: var(--color-muted);
+	opacity: 1;
 }
 
-.contactForm .inscriptionCheck label {
-	font-size: 2vh;
-	font-weight: inherit;
+/* Error messages (aria-live regions): no space taken when empty */
+.formError {
+	margin: 0;
+	font-size: var(--fs-small);
+	font-weight: 700;
+	color: var(--color-accent);
 }
 
-.contactForm #helpName, .contactForm #helpTel, .contactForm #helpMail, .contactForm #helpRobot {
+.formError:empty {
 	display: none;
+}
+
+/* Result message after sending a form */
+.formResult {
+	margin-top: var(--space-4);
+	text-align: center;
+	color: var(--color-text);
+}
+
+.formResult:empty {
+	display: none;
+}
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: var(--field-height);
+	padding: var(--space-2) var(--space-5);
+	font: inherit;
+	font-size: 1rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.1em;
+	color: var(--color-bg); /* dark text on orange: 5.2:1 */
+	background-color: var(--color-accent);
+	border: 1px solid var(--color-accent);
+	border-radius: var(--radius);
+	cursor: pointer;
+	transition: background-color 150ms ease-in-out, border-color 150ms ease-in-out;
+}
+
+.btn:hover {
+	background-color: var(--color-text);
+	border-color: var(--color-text);
+}
+
+.btn:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
 }
 
 /* Anti spam honeypot: invisible for humans, still filled in by bots */
@@ -693,59 +780,152 @@ form.newsletterForm input[type=submit]:hover {
 	overflow: hidden;
 }
 
-.hidePara {
-	margin: 0;
-	color: #F4591E;
+/* ==========================================================================
+   Newsletter
+   ========================================================================== */
+section.blocNewsletter {
+	text-align: center;
+	/* dark overlay keeps the text and fields readable on the photo */
+	background: linear-gradient(rgba(26, 27, 29, 0.6), rgba(26, 27, 29, 0.6)),
+	url("../img/background-newsletter.jpg") 50% 40% / cover;
 }
 
-::-webkit-input-placeholder {
-	color: #1A1B1D;
+h2.miniTitle {
+	color: var(--color-text);
 }
 
-::-moz-placeholder {
-	color: #1A1B1D;
+p.miniPara {
+	margin: var(--space-2) 0 var(--space-5);
+	color: var(--color-text);
 }
 
-:-ms-input-placeholder {
-	color: #1A1B1D;
+.newsletterForm {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+	max-width: 32rem;
+	margin: 0 auto;
 }
 
-::-ms-input-placeholder {
-	color: #1A1B1D;
+.newsletterRow {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-1);
 }
 
-::placeholder {
-	color: #1A1B1D;
+.newsletterRow input {
+	flex: 1 1 14rem;
+	min-width: 0;
 }
 
+.newsletterRow .btn {
+	flex: 0 0 auto;
+}
+
+form.newsletterForm #hideNews {
+	display: none;
+}
+
+/* ==========================================================================
+   Contact
+   ========================================================================== */
+.contact .hardLight + .hardLight {
+	margin-top: var(--space-3);
+}
+
+#insertMail a {
+	color: var(--color-text);
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.contactForm {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-4);
+	max-width: 40rem;
+	margin: var(--space-6) auto 0;
+}
+
+.formIntro {
+	font-size: var(--fs-small);
+}
+
+.radioGroup {
+	border: 0;
+}
+
+.radioGroup legend {
+	margin-bottom: var(--space-1);
+}
+
+.radioOptions {
+	display: flex;
+	gap: var(--space-5);
+}
+
+.radio {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-1);
+	min-height: 2.75rem; /* 44px touch target */
+	font-weight: 400 !important;
+	cursor: pointer;
+}
+
+.radio input {
+	width: 1.25rem;
+	height: 1.25rem;
+	accent-color: var(--color-accent);
+	cursor: pointer;
+}
+
+.contactForm .btn {
+	align-self: flex-start;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
 footer {
 	text-align: center;
-	padding: 50px 0 50px 0;
+	padding: var(--space-7) var(--space-4);
+	background-color: var(--color-accent);
 }
 
 footer p {
-	margin: 10px 0 10px 0;
-	color: white;
-	letter-spacing: 0.2rem;
-	font-weight: bolder;
+	margin: var(--space-1) 0;
+	color: var(--color-bg);
+	letter-spacing: 0.1em;
+	font-weight: 700;
+}
+
+footer p a {
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
 }
 
 footer p.bolder {
-	font-size: 1.2rem;
-	letter-spacing: 0.2rem;
-	font-weight: bold;
+	font-size: 1.25rem;
+	letter-spacing: 0.15em;
+	font-weight: 900;
 	text-transform: uppercase;
+}
+
+footer a:focus-visible {
+	outline-color: var(--color-bg);
 }
 
 footer .socialBanner {
 	display: flex;
 	align-items: center;
 	justify-content: center;
+	gap: var(--space-1);
+	margin: var(--space-2) 0;
 }
 
 footer img {
 	max-width: 24px;
-	margin: 0 2px 0 2px;
 	cursor: pointer;
 }
 
@@ -770,6 +950,7 @@ footer img {
 	width: 50px;
 	height: 50px;
 	cursor: pointer;
+	z-index: 3;
 }
 
 #upArrow img {
@@ -807,19 +988,9 @@ footer img {
 	}
 }
 
-button[name=backSite] {
-	border: none;
-	border-radius: 5px;
-	max-width: 250px;
-	margin: 25px;
-	padding: 10px;
-	background-color: #F4591E;
-	font-size: 2.5vh;
-	font-weight: bolder;
-	color: white;
-	cursor: pointer;
-}
-
+/* ==========================================================================
+   Scroll animations
+   ========================================================================== */
 .animatableY {
 	opacity: 0;
 	transform: translate3d(0, 3vh, 0);
@@ -843,6 +1014,9 @@ button[name=backSite] {
 	transition: all ease-in-out 1s;
 }
 
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
 @media screen and (max-width: 1024px) {
 	.menu:hover .line1 {
 		transform: scaleX(0.5);
@@ -859,15 +1033,11 @@ button[name=backSite] {
 
 @media screen and (max-width: 767px) {
 	h1 {
-		width: 90%;
-		font-size: 4vh;
-		bottom: 45%;
+		bottom: 40%;
 	}
 
 	h2#slogan {
-		width: 90%;
-		font-size: 4vh;
-		bottom: 20%;
+		bottom: 25%;
 	}
 
 	.shareBtn {
@@ -878,33 +1048,6 @@ button[name=backSite] {
 		display: none;
 	}
 
-	section {
-		padding: 50px 2% 50px 2%;
-	}
-
-	section.blocNewsletter {
-		padding: 50px 2% 50px 2%;
-		background-size: 160%;
-		background-repeat: no-repeat;
-		background-position: 100% 20%;
-	}
-
-	form.newsletterForm input[type=email] {
-		width: 60%;
-	}
-
-	.hardLight {
-		width: 100%;
-	}
-
-	#bandVideo {
-		max-width: 100%;
-	}
-
-	.contactForm input, .contactForm textarea {
-		width: 90%;
-	}
-
 	.imgContent a.card::before {
 		display: none;
 	}
@@ -913,63 +1056,60 @@ button[name=backSite] {
 		transform: none;
 	}
 
-	.date table td a:hover {
-		transform: none;
+	.contactForm .btn {
+		align-self: stretch;
 	}
 
-	form.newsletterForm input[type=submit]:hover {
-		transform: none;
+	.newsletterRow {
+		flex-direction: column;
 	}
 
-	.contactForm input[type=submit]:hover {
-		transform: none;
-		letter-spacing: 0.2rem;
-		color: #1A1B1D;
-		background-color: white;
+	.newsletterRow input {
+		flex: none;
 	}
 
 	#upArrow {
 		width: 48px;
+		height: 48px;
 	}
 
 	#upArrow:hover {
 		-webkit-animation: none;
 		animation: none;
 	}
-
-	.date table td:nth-of-type(even) {
-		padding-left: 1px;
-	}
 }
 
-@media all and (min-width: 768px) and (max-width: 1024px) {
-	form.newsletterForm input[type=email] {
-		width: 60%;
+/* Shows table as cards on small screens: date and time on the first line, venue below */
+@media screen and (max-width: 600px) {
+	.date table,
+	.date table tbody,
+	.date table tr,
+	.date table td {
+		display: block;
 	}
 
-	.contactForm input, .contactForm textarea {
-		width: 90%;
-	}
-}
-
-@media all and (max-width: 320px) {
-	table {
-		font-size: 0.8rem;
-	}
-
-	table td:last-of-type {
-		display: none;
+	.date table tr {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		column-gap: var(--space-3);
+		row-gap: var(--space-1);
+		padding: var(--space-3) 0;
+		border-bottom: solid 1px var(--color-line);
 	}
 
-	.hardLight {
-		font-size: 2vh;
+	.date table tr:first-child {
+		border-top: solid 1px var(--color-line);
 	}
 
-	form.newsletterForm input[type=email] {
-		width: 50%;
+	.date table td,
+	.date table tr:first-child td {
+		width: auto;
+		padding: 0;
+		border: 0;
 	}
 
-	.footerBaner p.bolder {
-		font-size: 0.8rem;
+	.date table td:nth-of-type(2) {
+		grid-column: 1 / -1;
+		grid-row: 2;
 	}
 }

@@ -177,12 +177,10 @@ document.addEventListener('DOMContentLoaded', function () {
 			return;
 		}
 		field.addEventListener('blur', function () {
-			if (!validationFn(field.value)) {
-				helpField.textContent = message;
-				helpField.style.display = 'block';
-			} else {
-				helpField.style.display = 'none';
-			}
+			const valid = validationFn(field.value);
+			// The help element is an aria-live region linked to the field with aria-describedby
+			helpField.textContent = valid ? '' : message;
+			field.setAttribute('aria-invalid', String(!valid));
 		});
 	};
 	
@@ -207,10 +205,13 @@ document.querySelector('.contactForm')?.addEventListener('submit', function (e) 
 		website: document.querySelector('#website').value,
 		elapsed: secondsOnPage()
 	};
-	const submitBtn = this.querySelector('input[type="submit"]');
+	const submitBtn = this.querySelector('[type="submit"]');
 	const messageForm = document.querySelector('#message-container');
+	const robotField = document.querySelector('#checkRobot');
+	const robotHelp = document.querySelector('#helpRobot');
+	messageForm.textContent = '';
 	
-	if (data.checkRobot === '7') {
+	if (data.checkRobot.trim() === '7') {
 		submitBtn.disabled = true;
 		fetch('datas/sendFormContact.php', {
 			method: 'POST',
@@ -221,27 +222,22 @@ document.querySelector('.contactForm')?.addEventListener('submit', function (e) 
 			.then(({ok, html}) => {
 				if (!ok) {
 					// Validation error: keep the form so the visitor can fix it
-					alert(htmlToText(html) || 'There seems to be a problem ...');
+					messageForm.textContent = htmlToText(html) || 'There seems to be a problem ...';
 					submitBtn.disabled = false;
 					return;
 				}
 				this.style.display = 'none';
-				messageForm.style.cssText = `
-                padding: 10px;
-                margin: 160px auto;
-                color: white;
-                font-size: 1rem;
-                text-align: center;
-            `;
 				messageForm.innerHTML = html;
 			})
 			.catch(error => {
 				console.error('Contact form failed:', error);
-				alert('There seems to be a problem, please try again later.');
+				messageForm.textContent = 'There seems to be a problem, please try again later.';
 				submitBtn.disabled = false;
 			});
 	} else {
-		alert('Incorrect anti robot check result !');
+		robotHelp.textContent = 'Incorrect result of the operation';
+		robotField.setAttribute('aria-invalid', 'true');
+		robotField.focus();
 	}
 });
 
@@ -256,12 +252,11 @@ document.addEventListener('DOMContentLoaded', function () {
 	const robotInput = form.querySelector('#checkRobotNews');
 	const help = form.querySelector('#helpMailNews');
 	const result = document.querySelector('#retourNewsFormulaire');
-	const submitBtn = form.querySelector('input[type="submit"]');
+	const submitBtn = form.querySelector('[type="submit"]');
 	const honeypot = form.querySelector('#websiteNews');
 
 	const showHelp = message => {
 		help.textContent = message;
-		help.setAttribute('aria-hidden', message ? 'false' : 'true');
 	};
 
 	// Display the anti robot check once the visitor starts typing an email
@@ -306,7 +301,6 @@ document.addEventListener('DOMContentLoaded', function () {
 				}
 				form.style.display = 'none';
 				result.innerHTML = html;
-				result.setAttribute('aria-hidden', 'false');
 			})
 			.catch(error => {
 				console.error('Newsletter subscription failed:', error);
