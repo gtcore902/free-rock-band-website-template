@@ -205,6 +205,11 @@
 			</div>
 		</div>
 		<p class="hidePara" aria-hidden="true" id="helpMailNews"></p>
+		<!-- Anti spam: hidden field, must stay empty -->
+		<div class="hp-field" aria-hidden="true">
+			<label for="websiteNews">Leave this field empty</label>
+			<input type="text" id="websiteNews" name="website" tabindex="-1" autocomplete="off">
+		</div>
 	</form>
 	<p aria-hidden="true" id="retourNewsFormulaire"></p>
 </section>
@@ -250,7 +255,7 @@
 		<p class="hidePara" aria-hidden="true" id="helpMail"></p>
 		
 		<textarea aria-label="Enter your message" id="message" name="message" rows="8" cols="80"
-				  placeholder="Message"></textarea>
+				  placeholder="Message" required></textarea>
 		<p class="hidePara" aria-hidden="true" id="helpMessage"></p>
 		
 		<p class="labelP">Subscribe newsletter ?</p>
@@ -268,6 +273,11 @@
 		<input type="number" id="checkRobot" aria-label="Anti robot check: enter the result of 3 + 4"
 			   name="checkRobot" value="" placeholder="Result of 3 + 4">
 		<p class="hidePara" aria-hidden="true" id="helpRobot"></p>
+		<!-- Anti spam: hidden field, must stay empty -->
+		<div class="hp-field" aria-hidden="true">
+			<label for="website">Leave this field empty</label>
+			<input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+		</div>
 		<input type="submit" name="valider" value="send">
 	</form>
 	<p class="hidePara" aria-hidden="true" id="message-container"></p>

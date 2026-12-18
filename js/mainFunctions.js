@@ -1,6 +1,13 @@
 // Site configuration (see config.js)
 const CONFIG = window.SITE_CONFIG || {};
 
+// Anti spam: seconds spent on the page, checked server side (datas/formHelpers.php)
+const pageLoadedAt = Date.now();
+const secondsOnPage = () => Math.round((Date.now() - pageLoadedAt) / 1000);
+
+// Plain text of an HTML fragment returned by the PHP form handlers
+const htmlToText = html => new DOMParser().parseFromString(html, 'text/html').body.textContent.trim();
+
 // Inject configuration values into the page
 document.addEventListener('DOMContentLoaded', function () {
 	const fillTemplate = template => template.replace(/\{(\w+)\}/g, (match, key) => CONFIG[key] ?? match);
@@ -119,7 +126,7 @@ document.addEventListener('DOMContentLoaded', function () {
 	validateField('#telephone', '#helpTel', val => val.trim() === '' || /^\+?[0-9 .()-]{6,20}$/.test(val.trim()), 'Incorrect phone number');
 	validateField('#mail', '#helpMail', val => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val.trim()), 'Incorrect email address');
 	validateField('#checkRobot', '#helpRobot', val => val.trim() === '7', 'Incorrect result of the operation');
-	validateField('#message', '#helpMessage', val => val.length <= 3000, 'Your message must not exceed 3000 characters');
+	validateField('#message', '#helpMessage', val => val.trim().length > 0 && val.length <= 3000, 'Message required (3000 characters max)');
 });
 
 // Contact form
@@ -131,19 +138,29 @@ document.querySelector('.contactForm')?.addEventListener('submit', function (e) 
 		mail: document.querySelector('#mail').value,
 		message: document.querySelector('#message').value,
 		newsletter: document.querySelector('input[name="newsletter"]:checked')?.value,
-		checkRobot: document.querySelector('#checkRobot').value
+		checkRobot: document.querySelector('#checkRobot').value,
+		website: document.querySelector('#website').value,
+		elapsed: secondsOnPage()
 	};
+	const submitBtn = this.querySelector('input[type="submit"]');
+	const messageForm = document.querySelector('#message-container');
 	
 	if (data.checkRobot === '7') {
+		submitBtn.disabled = true;
 		fetch('datas/sendFormContact.php', {
 			method: 'POST',
 			headers: {'Content-Type': 'application/x-www-form-urlencoded'},
 			body: new URLSearchParams(data)
 		})
-			.then(response => response.text())
-			.then(html => {
+			.then(response => response.text().then(html => ({ok: response.ok, html})))
+			.then(({ok, html}) => {
+				if (!ok) {
+					// Validation error: keep the form so the visitor can fix it
+					alert(htmlToText(html) || 'There seems to be a problem ...');
+					submitBtn.disabled = false;
+					return;
+				}
 				this.style.display = 'none';
-				const messageForm = document.querySelector('#message-container');
 				messageForm.style.cssText = `
                 padding: 10px;
                 margin: 160px auto;
@@ -152,6 +169,11 @@ document.querySelector('.contactForm')?.addEventListener('submit', function (e) 
                 text-align: center;
             `;
 				messageForm.innerHTML = html;
+			})
+			.catch(error => {
+				console.error('Contact form failed:', error);
+				alert('There seems to be a problem, please try again later.');
+				submitBtn.disabled = false;
 			});
 	} else {
 		alert('Incorrect anti robot check result !');
@@ -170,6 +192,7 @@ document.addEventListener('DOMContentLoaded', function () {
 	const help = form.querySelector('#helpMailNews');
 	const result = document.querySelector('#retourNewsFormulaire');
 	const submitBtn = form.querySelector('input[type="submit"]');
+	const honeypot = form.querySelector('#websiteNews');
 
 	const showHelp = message => {
 		help.textContent = message;
@@ -202,15 +225,20 @@ document.addEventListener('DOMContentLoaded', function () {
 		fetch('datas/sendFormSubscription.php', {
 			method: 'POST',
 			headers: {'Content-Type': 'application/x-www-form-urlencoded'},
-			body: new URLSearchParams({mail: email, checkRobot: robotInput.value.trim()})
-		})
-			.then(response => {
-				if (!response.ok) {
-					throw new Error(`HTTP ${response.status}`);
-				}
-				return response.text();
+			body: new URLSearchParams({
+				mail: email,
+				checkRobot: robotInput.value.trim(),
+				website: honeypot?.value || '',
+				elapsed: secondsOnPage()
 			})
-			.then(html => {
+		})
+			.then(response => response.text().then(html => ({ok: response.ok, html})))
+			.then(({ok, html}) => {
+				if (!ok) {
+					showHelp(htmlToText(html) || 'There seems to be a problem ...');
+					submitBtn.disabled = false;
+					return;
+				}
 				form.style.display = 'none';
 				result.innerHTML = html;
 				result.setAttribute('aria-hidden', 'false');

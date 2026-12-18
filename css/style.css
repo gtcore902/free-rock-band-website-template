@@ -599,6 +599,15 @@ form.newsletterForm input[type=submit]:hover {
 	display: none;
 }
 
+/* Anti spam honeypot: invisible for humans, still filled in by bots */
+.hp-field {
+	position: absolute;
+	left: -9999px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
 .hidePara {
 	margin: 0;
 	color: #F4591E;
