@@ -1,19 +1,31 @@
 <!DOCTYPE html>
-<html lang="fr" dir="ltr">
+<html lang="en" dir="ltr">
 <head>
 	<meta charset="utf-8">
-	<title>Rock Band free template.</title>
-	<meta name="description" content="Your description.">
+	<!--
+		SEO & SOCIAL SHARING: edit the values below directly in this file.
+		Search engines and social networks (Facebook, Instagram, WhatsApp...)
+		read them before any JavaScript runs, so they can't come from config.js.
+	-->
+	<title>Your Band Name - Official website</title>
+	<meta name="description" content="Official website of Your Band Name: shows, music and contact.">
+	<link rel="canonical" href="https://www.yourbandname.com/">
+	<meta property="og:type" content="website">
+	<meta property="og:url" content="https://www.yourbandname.com/">
+	<meta property="og:title" content="Your Band Name - Official website">
+	<meta property="og:description" content="Official website of Your Band Name: shows, music and contact.">
+	<!-- Absolute URL of a 1200x630 image -->
+	<meta property="og:image" content="https://www.yourbandname.com/img/bcc-free-template-rock-hard.jpg">
+	<meta name="twitter:card" content="summary_large_image">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="robots" content="index, follow">
-	<!-- Google fonts -->
-	<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
-		  rel="stylesheet">
+	<!-- Google fonts: only the weights used in css/style.css -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
 	<link rel="stylesheet" href="css/style.css">
 	<!-- Flaticon -->
 	<link rel="icon" type="image/png" href="./img/guitarIcon.png"/>
-	<!-- BALISE CANONIQUE -->
-	<link rel="canonical" href="">
 </head>
 <body>
 <noscript>
@@ -23,48 +35,39 @@
 <section class="mainView">
 	<!-- Bloc share -->
 	<div class="shareBtn">
-		<div class="elementBtn facebook">
-			<img src="img/facebook.svg" alt="The < Band Name > sur Facebook">
-		</div>
-		<div class="elementBtn instagram">
-			<img src="img/instagram.svg" alt="The < Band Name > sur instagram">
-		</div>
+		<a class="elementBtn facebook" href="https://facebook.com/" data-config-href="social.facebook">
+			<img src="img/facebook.svg" alt="Your Band Name on Facebook" data-config-alt="{bandName} on Facebook">
+		</a>
+		<a class="elementBtn instagram" href="https://www.instagram.com/" data-config-href="social.instagram">
+			<img src="img/instagram.svg" alt="Your Band Name on Instagram" data-config-alt="{bandName} on Instagram">
+		</a>
 	</div>
 	<!-- Bloc menu -->
-	<div class="menu">
-		<div class=" line line1"></div>
-		<div class=" line line2"></div>
-		<div class=" line line3"></div>
-	</div>
-	<a href="#top">
-		<div class="ss-menu ss-menu1">
-			<img src="img/home-black-shape_white.svg" alt="Home < Band Name >">
-		</div>
-	</a>
-	<a href="#band">
-		<div class="ss-menu ss-menu2">
-			<img src="img/band_white.svg" alt="The Band < Band Name">
-		</div>
-	</a>
-	<a href="#date">
-		<div class="ss-menu ss-menu3">
-			<img src="img/usb-tool-of-guitar-shape_white.svg" alt="Lives < Band Name >">
-		</div>
-	</a>
-	<a href="#music">
-		<div class="ss-menu ss-menu4">
-			<img src="img/headphones_white.svg" alt="Listen < Band Name >">
-		</div>
-	</a>
-	<a href="#contact">
-		<div class="ss-menu ss-menu5">
-			<img src="img/ring-phone-auricular-interface-symbol-with-lines-of-the-sound_white.svg"
-				 alt="Contact < Band Name >">
-		</div>
-	</a>
+	<button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="mainMenu">
+		<span class="line line1"></span>
+		<span class="line line2"></span>
+		<span class="line line3"></span>
+	</button>
+	<nav id="mainMenu" aria-label="Main menu">
+		<a class="ss-menu ss-menu1" href="#top">
+			<img src="img/home-black-shape_white.svg" alt="Home">
+		</a>
+		<a class="ss-menu ss-menu2" href="#band">
+			<img src="img/band_white.svg" alt="The band">
+		</a>
+		<a class="ss-menu ss-menu3" href="#date">
+			<img src="img/usb-tool-of-guitar-shape_white.svg" alt="Shows">
+		</a>
+		<a class="ss-menu ss-menu4" href="#music">
+			<img src="img/headphones_white.svg" alt="Music">
+		</a>
+		<a class="ss-menu ss-menu5" href="#contact">
+			<img src="img/ring-phone-auricular-interface-symbol-with-lines-of-the-sound_white.svg" alt="Contact">
+		</a>
+	</nav>
 	
-	<h1 class="rellax" data-rellax-speed="2">Your Band Name here</h1>
-	<h2 id="slogan">Rock shows</h2>
+	<h1 class="rellax" data-rellax-speed="2" data-config="bandName">Your Band Name</h1>
+	<h2 id="slogan" data-config="slogan">Rock shows</h2>
 </section>
 
 <a id="nextShow"></a>
@@ -72,9 +75,8 @@
 	<h2 class="animatableX">Next show</h2>
 	<div class="separator animatableOpacity"></div>
 	<div class="ss-nextShow">
-		<p class="hardLight animatableY">
-			29 / 11 | Madison Square Garden - Manhattan
-		</p>
+		<!-- Filled from config.js (shows) -->
+		<p class="hardLight animatableY" id="nextShowText"></p>
 		<p class="pink"><a href="#date">Show all dates ➡</a></p>
 	</div>
 
@@ -82,7 +84,7 @@
 
 <a id="band"></a>
 <section class="band">
-	<h2 class="animatableX"><&nbsp;Your Band Name here&nbsp;></h2>
+	<h2 class="animatableX" data-config="bandName">Your Band Name</h2>
 	<div class="separator animatableOpacity"></div>
 	<p class="hardLight animatableY" lang="en">
 		" Lorem ipsum dolor sit amet, consectetur adipisicing elit. Provident.. "
@@ -123,35 +125,8 @@
 		pariatur quasi quam nemo inventore animi soluta vitae, numquam quisquam suscipit ut id cum incidunt! Maxime
 		aliquam ex adipisci optio neque officia reprehenderit necessitatibus. Impedit, saepe!
 	</p>
-	<div class="imgContent">
-		<div class="card animatableY">
-			<img class="lazyload" src="./img/guitar-rec-blur.jpg" data-src="./img/guitar-rec.jpg"
-				 alt="Drummer < Band Name >">
-			<noscript>
-				<img src="./img/guitar-rec.jpg" alt="Drummer < Band Name >">
-			</noscript>
-			<p>Greg</p>
-			<p>Guitars</p>
-		</div>
-		<div class="card animatableY">
-			<img class="lazyload" src="./img/drums-rec-blur.jpg" data-src="./img/drums-rec.jpg"
-				 alt="Guitarist < Band Name >">
-			<noscript>
-				<img src="./img/drums-rec.jpg" alt="Guitarist < Band Name >">
-			</noscript>
-			<p>Charly</p>
-			<p>Drums</p>
-		</div>
-		<div class="card animatableY">
-			<img class="lazyload" src="./img/bass-rec-blur.jpg" data-src="./img/bass-rec.jpg"
-				 alt="Singer < Band Name >">
-			<noscript>
-				<img src="./img/bass-rec.jpg" alt="Singer < Band Name >">
-			</noscript>
-			<p>Jim</p>
-			<p>Bass - Keyboards</p>
-		</div>
-	</div>
+	<!-- Filled from config.js (members) -->
+	<div class="imgContent" id="members"></div>
 </section>
 
 <a id="date"></a>
@@ -159,41 +134,15 @@
 	<h2 class="animatableX">Shows</h2>
 	<div class="separator animatableOpacity"></div>
 	
-	<!-- Table date -->
-	<table>
-		<tr class="animatableY">
-			<td>29/11/2019</td>
-			<td><span class="white"><a href="">Madison Square Garden</a></span><br/>Manhattan</td>
-			<td>21h</td>
-		</tr>
-		<tr class="animatableY">
-			<td>20/09/2019</td>
-			<td><span class="white"><a href="">Carnegie Hall</a></span><br/>Manhattan</td>
-			<td>21h</td>
-		</tr>
-		<tr class="animatableY">
-			<td>26/07/2019</td>
-			<td><span class="white"><a href="">Fox Theater</a></span><br/>Détroit</td>
-			<td>21h</td>
-		</tr>
-		<tr class="animatableY">
-			<td>20/07/2019</td>
-			<td><span class="white"><a href="">Apollo Theater</a></span><br/>Manhattan</td>
-			<td>21h</td>
-		</tr>
-		<tr class="animatableY">
-			<td>10/05/2019</td>
-			<td><span class="white"><a href="">924 Gilman Street</a></span><br/>Berkeley</td>
-			<td>21h</td>
-		</tr>
-	</table>
+	<!-- Filled from config.js (shows) -->
+	<table id="showsTable"></table>
 </section>
 
 <section class="blocNewsletter">
 	<h2 class="miniTitle animatableY">Keep update</h2>
 	<p class="miniPara animatableY"><br/>Don't miss the next shows</p>
 	<form class="newsletterForm  animatableY">
-		<input aria-label="Entrez votre email" type="email" name="emailNews" id="emailNews" value="" placeholder="Email"
+		<input aria-label="Enter your email" type="email" name="emailNews" id="emailNews" value="" placeholder="Email"
 			   required>
 		<input type="submit" name="valider" value="Subscribe">
 		<div id="hideNews">
@@ -205,6 +154,11 @@
 			</div>
 		</div>
 		<p class="hidePara" aria-hidden="true" id="helpMailNews"></p>
+		<!-- Anti spam: hidden field, must stay empty -->
+		<div class="hp-field" aria-hidden="true">
+			<label for="websiteNews">Leave this field empty</label>
+			<input type="text" id="websiteNews" name="website" tabindex="-1" autocomplete="off">
+		</div>
 	</form>
 	<p aria-hidden="true" id="retourNewsFormulaire"></p>
 </section>
@@ -215,7 +169,7 @@
 	<div class="separator animatableOpacity"></div>
 	
 	<div class="ss-music">
-		<p class="hardLight animatableY"><&nbsp;Your clip name here&nbsp;></p>
+		<p class="hardLight animatableY" data-config="clipName">Your clip name here</p>
 		<video class="animatableY" id="bandVideo" controls poster="./img/bcc-free-template-rock-hard.png"
 			   preload="none">
 			<source src="videos/Rock-Band-Concert.mp4" type="video/mp4">
@@ -230,9 +184,9 @@
 	<div class="separator animatableOpacity"></div>
 	
 	<p class="hardLight">
-		-&nbsp;<&nbsp;Your Band Name here&nbsp;>&nbsp;-
+		-&nbsp;<span data-config="bandName">Your Band Name</span>&nbsp;-
 		<br/>
-		New York
+		<span data-config="city">New York</span>
 	</p>
 	<p id="insertMail" class="hardLight"></p>
 	
@@ -250,7 +204,8 @@
 		<p class="hidePara" aria-hidden="true" id="helpMail"></p>
 		
 		<textarea aria-label="Enter your message" id="message" name="message" rows="8" cols="80"
-				  placeholder="Message"></textarea>
+				  placeholder="Message" required></textarea>
+		<p class="hidePara" aria-hidden="true" id="helpMessage"></p>
 		
 		<p class="labelP">Subscribe newsletter ?</p>
 		<div class="label">
@@ -264,38 +219,45 @@
 			</div>
 		</div>
 		
-		<input type="number" id="checkRobot" aria-label="Contrôle anti robot : Saisissez le résultat de 3 + 4"
+		<input type="number" id="checkRobot" aria-label="Anti robot check: enter the result of 3 + 4"
 			   name="checkRobot" value="" placeholder="Result of 3 + 4">
 		<p class="hidePara" aria-hidden="true" id="helpRobot"></p>
+		<!-- Anti spam: hidden field, must stay empty -->
+		<div class="hp-field" aria-hidden="true">
+			<label for="website">Leave this field empty</label>
+			<input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+		</div>
 		<input type="submit" name="valider" value="send">
 	</form>
 	<p class="hidePara" aria-hidden="true" id="message-container"></p>
 </section>
 
-<img id="upArrow" src="./img/upArrow.svg" alt="Retour haut du site">
+<a id="upArrow" href="#top" aria-label="Back to top">
+	<img src="./img/upArrow.svg" alt="">
+</a>
 
 <footer>
 	<div class="footerBaner">
 		<p class="bolder">estd</p>
 		<img class="bandBanner" src="./img/band_logo.svg" alt="">
-		<p class="bolder">2020</p>
+		<p class="bolder" data-config="foundedYear">2020</p>
 	</div>
-	<p class="bolder"><&nbsp;YOUR BAND NAME HERE&nbsp;></p>
+	<p class="bolder" data-config="bandName">Your Band Name</p>
 	<!-- Bloc share -->
 	<div class="socialBanner">
-		<img class="facebook" src="img/facebook-white.svg" alt="The < Band Name > sur facebook">
-		<img class="instagram" src="img/instagram-white.svg" alt="The < Band Name > sur instagram">
+		<a class="facebook" href="https://facebook.com/" data-config-href="social.facebook">
+			<img src="img/facebook-white.svg" alt="Your Band Name on Facebook" data-config-alt="{bandName} on Facebook">
+		</a>
+		<a class="instagram" href="https://www.instagram.com/" data-config-href="social.instagram">
+			<img src="img/instagram-white.svg" alt="Your Band Name on Instagram" data-config-alt="{bandName} on Instagram">
+		</a>
 	</div>
-	<p>Copyright 2020 | <a href="#">Legal Notice</a></p>
+	<p>Copyright <span data-config="copyrightYear">2020</span> | <a href="legal-notice.html">Legal Notice</a></p>
 </footer>
 
-<!-- Lazyload-->
-<script defer src="https://cdn.jsdelivr.net/npm/lazyload@2.0.0-rc.2/lazyload.js" crossorigin></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.2.6/gsap.min.js" crossorigin></script>
-<script defer src="//cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.7/ScrollMagic.min.js" crossorigin></script>
-<script defer src="//cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.7/plugins/debug.addIndicators.min.js"
-		crossorigin></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/rellax/1.12.1/rellax.min.js" crossorigin></script>
+<!-- Site configuration: edit config.js to customize the site -->
+<script defer src="config.js"></script>
 <script defer src="js/mainFunctions.js"></script>
 </body>
 </html>
