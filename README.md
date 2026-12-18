@@ -69,6 +69,8 @@ return [
 
 :five: Check **`legal-notice.html`**: its values come from the `legal` block of `config.js`, adapt the texts to the rules of your country.
 
+:six: To customize colors, fonts or layout, edit **`css/style.css`** directly: plain CSS, no build step needed.
+
 That's all:exclamation:
 Deploy this code on your server.
 
