@@ -139,28 +139,28 @@
 </section>
 
 <section class="blocNewsletter">
-	<h2 class="miniTitle animatableY">Keep update</h2>
-	<p class="miniPara animatableY"><br/>Don't miss the next shows</p>
-	<form class="newsletterForm  animatableY">
-		<input aria-label="Enter your email" type="email" name="emailNews" id="emailNews" value="" placeholder="Email"
-			   required>
-		<input type="submit" name="valider" value="Subscribe">
-		<div id="hideNews">
-			<div>
-				<label class="miniPara" for="checkRobotNews">Are you human ?</label>
-			</div>
-			<div>
-				<input type="number" id="checkRobotNews" name="checkRobotNews" value="" placeholder="Result of 4 + 3 ?">
-			</div>
+	<h2 class="miniTitle animatableY">Stay updated</h2>
+	<p class="miniPara animatableY">Don't miss the next shows</p>
+	<form class="newsletterForm animatableY">
+		<label class="sr-only" for="emailNews">Email address</label>
+		<div class="newsletterRow">
+			<input type="email" name="emailNews" id="emailNews" placeholder="your@email.com" autocomplete="email"
+				   required aria-describedby="helpMailNews">
+			<button type="submit" class="btn">Subscribe</button>
 		</div>
-		<p class="hidePara" aria-hidden="true" id="helpMailNews"></p>
+		<div id="hideNews" class="field">
+			<label for="checkRobotNews">Are you human? What is 4 + 3?</label>
+			<input type="number" id="checkRobotNews" name="checkRobotNews" inputmode="numeric"
+				   aria-describedby="helpMailNews">
+		</div>
+		<p class="formError" id="helpMailNews" aria-live="polite"></p>
 		<!-- Anti spam: hidden field, must stay empty -->
 		<div class="hp-field" aria-hidden="true">
 			<label for="websiteNews">Leave this field empty</label>
 			<input type="text" id="websiteNews" name="website" tabindex="-1" autocomplete="off">
 		</div>
 	</form>
-	<p aria-hidden="true" id="retourNewsFormulaire"></p>
+	<p class="formResult" id="retourNewsFormulaire" aria-live="polite"></p>
 </section>
 
 <a id="music"></a>
@@ -191,45 +191,60 @@
 	<p id="insertMail" class="hardLight"></p>
 	
 	<form class="contactForm">
+		<p class="formIntro">Fields marked with <span class="required" aria-hidden="true">*</span> are required.</p>
 		
-		<input aria-label="Enter your name" type="text" id="name" name="name" value="" required placeholder="Name">
-		<p class="hidePara" aria-hidden="true" id="helpName"></p>
-		
-		<input aria-label="Enter your phone number" type="text" id="telephone" name="telephone" value=""
-			   placeholder="Phone">
-		<p class="hidePara" aria-hidden="true" id="helpTel"></p>
-		
-		<input aria-label="Enter your email" type="email" id="mail" name="mail" value="" required
-			   placeholder="Email">
-		<p class="hidePara" aria-hidden="true" id="helpMail"></p>
-		
-		<textarea aria-label="Enter your message" id="message" name="message" rows="8" cols="80"
-				  placeholder="Message" required></textarea>
-		<p class="hidePara" aria-hidden="true" id="helpMessage"></p>
-		
-		<p class="labelP">Subscribe newsletter ?</p>
-		<div class="label">
-			<div class="inscriptionCheck">
-				<input type="radio" id="oui" name="newsletter" value="oui" checked>
-				<label for="oui">Yes</label>
-			</div>
-			<div class="inscriptionCheck">
-				<input type="radio" id="non" name="newsletter" value="non">
-				<label for="non">No</label>
-			</div>
+		<div class="field">
+			<label for="name">Name <span class="required" aria-hidden="true">*</span></label>
+			<input type="text" id="name" name="name" autocomplete="name" maxlength="50" required
+				   aria-describedby="helpName">
+			<p class="formError" id="helpName" aria-live="polite"></p>
 		</div>
 		
-		<input type="number" id="checkRobot" aria-label="Anti robot check: enter the result of 3 + 4"
-			   name="checkRobot" value="" placeholder="Result of 3 + 4">
-		<p class="hidePara" aria-hidden="true" id="helpRobot"></p>
+		<div class="field">
+			<label for="telephone">Phone <span class="optional">(optional)</span></label>
+			<input type="tel" id="telephone" name="telephone" autocomplete="tel" aria-describedby="helpTel">
+			<p class="formError" id="helpTel" aria-live="polite"></p>
+		</div>
+		
+		<div class="field">
+			<label for="mail">Email <span class="required" aria-hidden="true">*</span></label>
+			<input type="email" id="mail" name="mail" autocomplete="email" required aria-describedby="helpMail">
+			<p class="formError" id="helpMail" aria-live="polite"></p>
+		</div>
+		
+		<div class="field">
+			<label for="message">Message <span class="required" aria-hidden="true">*</span></label>
+			<textarea id="message" name="message" rows="6" maxlength="3000" required
+					  aria-describedby="helpMessage"></textarea>
+			<p class="formError" id="helpMessage" aria-live="polite"></p>
+		</div>
+		
+		<fieldset class="field radioGroup">
+			<legend>Subscribe to the newsletter?</legend>
+			<div class="radioOptions">
+				<label class="radio" for="oui">
+					<input type="radio" id="oui" name="newsletter" value="oui" checked> Yes
+				</label>
+				<label class="radio" for="non">
+					<input type="radio" id="non" name="newsletter" value="non"> No
+				</label>
+			</div>
+		</fieldset>
+		
+		<div class="field">
+			<label for="checkRobot">Anti robot check: what is 3 + 4? <span class="required" aria-hidden="true">*</span></label>
+			<input type="number" id="checkRobot" name="checkRobot" inputmode="numeric" required
+				   aria-describedby="helpRobot">
+			<p class="formError" id="helpRobot" aria-live="polite"></p>
+		</div>
 		<!-- Anti spam: hidden field, must stay empty -->
 		<div class="hp-field" aria-hidden="true">
 			<label for="website">Leave this field empty</label>
 			<input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
 		</div>
-		<input type="submit" name="valider" value="send">
+		<button type="submit" class="btn">Send</button>
 	</form>
-	<p class="hidePara" aria-hidden="true" id="message-container"></p>
+	<p class="formResult" id="message-container" aria-live="polite"></p>
 </section>
 
 <a id="upArrow" href="#top" aria-label="Back to top">
