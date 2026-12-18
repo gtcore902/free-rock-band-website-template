@@ -24,45 +24,36 @@
 <section class="mainView">
 	<!-- Bloc share -->
 	<div class="shareBtn">
-		<div class="elementBtn facebook">
+		<a class="elementBtn facebook" href="https://facebook.com/" data-config-href="social.facebook">
 			<img src="img/facebook.svg" alt="Your Band Name on Facebook" data-config-alt="{bandName} on Facebook">
-		</div>
-		<div class="elementBtn instagram">
+		</a>
+		<a class="elementBtn instagram" href="https://www.instagram.com/" data-config-href="social.instagram">
 			<img src="img/instagram.svg" alt="Your Band Name on Instagram" data-config-alt="{bandName} on Instagram">
-		</div>
+		</a>
 	</div>
 	<!-- Bloc menu -->
-	<div class="menu">
-		<div class=" line line1"></div>
-		<div class=" line line2"></div>
-		<div class=" line line3"></div>
-	</div>
-	<a href="#top">
-		<div class="ss-menu ss-menu1">
-			<img src="img/home-black-shape_white.svg" alt="Home Your Band Name" data-config-alt="Home {bandName}">
-		</div>
-	</a>
-	<a href="#band">
-		<div class="ss-menu ss-menu2">
-			<img src="img/band_white.svg" alt="The band Your Band Name" data-config-alt="The band {bandName}">
-		</div>
-	</a>
-	<a href="#date">
-		<div class="ss-menu ss-menu3">
-			<img src="img/usb-tool-of-guitar-shape_white.svg" alt="Shows Your Band Name" data-config-alt="Shows {bandName}">
-		</div>
-	</a>
-	<a href="#music">
-		<div class="ss-menu ss-menu4">
-			<img src="img/headphones_white.svg" alt="Listen Your Band Name" data-config-alt="Listen {bandName}">
-		</div>
-	</a>
-	<a href="#contact">
-		<div class="ss-menu ss-menu5">
-			<img src="img/ring-phone-auricular-interface-symbol-with-lines-of-the-sound_white.svg"
-				 alt="Contact Your Band Name" data-config-alt="Contact {bandName}">
-		</div>
-	</a>
+	<button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="mainMenu">
+		<span class="line line1"></span>
+		<span class="line line2"></span>
+		<span class="line line3"></span>
+	</button>
+	<nav id="mainMenu" aria-label="Main menu">
+		<a class="ss-menu ss-menu1" href="#top">
+			<img src="img/home-black-shape_white.svg" alt="Home">
+		</a>
+		<a class="ss-menu ss-menu2" href="#band">
+			<img src="img/band_white.svg" alt="The band">
+		</a>
+		<a class="ss-menu ss-menu3" href="#date">
+			<img src="img/usb-tool-of-guitar-shape_white.svg" alt="Shows">
+		</a>
+		<a class="ss-menu ss-menu4" href="#music">
+			<img src="img/headphones_white.svg" alt="Music">
+		</a>
+		<a class="ss-menu ss-menu5" href="#contact">
+			<img src="img/ring-phone-auricular-interface-symbol-with-lines-of-the-sound_white.svg" alt="Contact">
+		</a>
+	</nav>
 	
 	<h1 class="rellax" data-rellax-speed="2" data-config="bandName">Your Band Name</h1>
 	<h2 id="slogan" data-config="slogan">Rock shows</h2>
@@ -275,7 +266,9 @@
 	<p class="hidePara" aria-hidden="true" id="message-container"></p>
 </section>
 
-<img id="upArrow" src="./img/upArrow.svg" alt="Back to top">
+<a id="upArrow" href="#top" aria-label="Back to top">
+	<img src="./img/upArrow.svg" alt="">
+</a>
 
 <footer>
 	<div class="footerBaner">
@@ -286,8 +279,12 @@
 	<p class="bolder" data-config="bandName">Your Band Name</p>
 	<!-- Bloc share -->
 	<div class="socialBanner">
-		<img class="facebook" src="img/facebook-white.svg" alt="Your Band Name on Facebook" data-config-alt="{bandName} on Facebook">
-		<img class="instagram" src="img/instagram-white.svg" alt="Your Band Name on Instagram" data-config-alt="{bandName} on Instagram">
+		<a class="facebook" href="https://facebook.com/" data-config-href="social.facebook">
+			<img src="img/facebook-white.svg" alt="Your Band Name on Facebook" data-config-alt="{bandName} on Facebook">
+		</a>
+		<a class="instagram" href="https://www.instagram.com/" data-config-href="social.instagram">
+			<img src="img/instagram-white.svg" alt="Your Band Name on Instagram" data-config-alt="{bandName} on Instagram">
+		</a>
 	</div>
 	<p>Copyright <span data-config="copyrightYear">2020</span> | <a href="#">Legal Notice</a></p>
 </footer>

@@ -11,6 +11,7 @@ const htmlToText = html => new DOMParser().parseFromString(html, 'text/html').bo
 // Inject configuration values into the page
 document.addEventListener('DOMContentLoaded', function () {
 	const fillTemplate = template => template.replace(/\{(\w+)\}/g, (match, key) => CONFIG[key] ?? match);
+	const getConfig = path => path.split('.').reduce((value, key) => value?.[key], CONFIG);
 
 	if (CONFIG.pageTitle) {
 		document.title = CONFIG.pageTitle;
@@ -20,9 +21,16 @@ document.addEventListener('DOMContentLoaded', function () {
 	}
 	// Text content: <p data-config="bandName">...</p>
 	document.querySelectorAll('[data-config]').forEach(el => {
-		const value = CONFIG[el.dataset.config];
+		const value = getConfig(el.dataset.config);
 		if (value) {
 			el.textContent = value;
+		}
+	});
+	// Links: <a data-config-href="social.facebook">
+	document.querySelectorAll('[data-config-href]').forEach(el => {
+		const value = getConfig(el.dataset.configHref);
+		if (value) {
+			el.href = value;
 		}
 	});
 	// Alt attributes: <img data-config-alt="{bandName} on Facebook">
@@ -31,37 +39,34 @@ document.addEventListener('DOMContentLoaded', function () {
 	});
 });
 
-// Toggle class menu
+// Main menu
 document.addEventListener('DOMContentLoaded', function () {
-	document.querySelector('.menu')?.addEventListener('click', function () {
-		this.classList.toggle('active');
-		const menus = [
-			'.ss-menu1',
-			'.ss-menu2',
-			'.ss-menu3',
-			'.ss-menu4',
-			'.ss-menu5'
-		];
-		menus.forEach(menu => {
-			document.querySelector(menu)?.classList.toggle('visible' + menu[8], this.classList.contains('active'));
-		});
-	});
+	const toggle = document.querySelector('.menu');
+	const items = document.querySelectorAll('.ss-menu');
+	if (!toggle) {
+		return;
+	}
+	const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+	const setOpen = open => {
+		toggle.classList.toggle('active', open);
+		toggle.setAttribute('aria-expanded', String(open));
+		items.forEach((item, index) => item.classList.toggle('visible' + (index + 1), open));
+	};
 	
-	document.querySelectorAll('.ss-menu').forEach(ssMenu => {
-		ssMenu.addEventListener('click', function () {
-			document.querySelector('.menu')?.classList.remove('active');
-			document.querySelectorAll('[class*="ss-menu"]').forEach(el => {
-				el.classList.remove('visible' + el.className.match(/\d+/)[0]);
-			});
-		});
+	toggle.addEventListener('click', () => setOpen(!isOpen()));
+	items.forEach(item => item.addEventListener('click', () => setOpen(false)));
+	
+	// Escape closes the menu and gives the focus back to the button
+	document.addEventListener('keydown', function (event) {
+		if (event.key === 'Escape' && isOpen()) {
+			setOpen(false);
+			toggle.focus();
+		}
 	});
 	
 	window.addEventListener('scroll', function () {
-		if (document.querySelector('.menu')?.classList.contains('active')) {
-			document.querySelector('.menu').classList.remove('active');
-			document.querySelectorAll('[class*="ss-menu"]').forEach(el => {
-				el.classList.remove('visible' + el.className.match(/\d+/)[0]);
-			});
+		if (isOpen()) {
+			setOpen(false);
 		}
 	});
 });
@@ -281,39 +286,18 @@ document.addEventListener('DOMContentLoaded', function () {
 			
 			lastScrollTop = currentScroll;
 		});
-		
-		upArrow.addEventListener('click', function () {
-			window.scrollTo({top: 0, behavior: 'smooth'});
-		});
 	}
 });
 
-// Social icons
+// Member cards: link to the band Instagram (social links themselves are real <a> tags)
 document.addEventListener('DOMContentLoaded', function () {
-	const socialLinks = CONFIG.social || {};
-
-	// Locations
-	const cards = document.querySelectorAll('.card');
-	cards.forEach(card => {
+	const instagram = CONFIG.social?.instagram;
+	if (!instagram) {
+		return;
+	}
+	document.querySelectorAll('.card').forEach(card => {
 		card.addEventListener('click', function () {
-			window.location.href = socialLinks.instagram;
-		});
-	});
-	
-	// Location socials
-	const facebookLinks = document.querySelectorAll('.facebook');
-	facebookLinks.forEach(facebook => {
-		facebook.addEventListener('click', function (event) {
-			event.preventDefault();
-			window.location.href = socialLinks.facebook;
-		});
-	});
-	
-	const instagramLinks = document.querySelectorAll('.instagram');
-	instagramLinks.forEach(instagram => {
-		instagram.addEventListener('click', function (event) {
-			event.preventDefault();
-			window.location.href = socialLinks.instagram;
+			window.location.href = instagram;
 		});
 	});
 });

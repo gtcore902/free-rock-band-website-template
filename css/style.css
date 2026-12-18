@@ -38,6 +38,7 @@ body {
 }
 
 .elementBtn {
+	display: block;
 	padding: 0 5px;
 	cursor: pointer;
 	transition: all ease-in-out 250ms;
@@ -62,6 +63,11 @@ body {
 	border-radius: 50%;
 	cursor: pointer;
 	z-index: 3;
+	/* reset default <button> styles */
+	padding: 0;
+	font: inherit;
+	-webkit-appearance: none;
+	appearance: none;
 }
 
 .menu .line {
@@ -93,11 +99,13 @@ body {
 	transform: translateY(-50%) scaleX(0.75);
 }
 
-.menu:hover .line1 {
+.menu:hover .line1,
+.menu:focus-visible .line1 {
 	transform: scaleX(1);
 }
 
-.menu:hover .line3 {
+.menu:hover .line3,
+.menu:focus-visible .line3 {
 	transform: scaleX(1);
 }
 
@@ -116,6 +124,8 @@ body {
 	cursor: pointer;
 	transition: all ease-in-out 100ms;
 	opacity: 0;
+	/* hidden links must not be reachable with the keyboard when the menu is closed */
+	visibility: hidden;
 	z-index: -1;
 }
 
@@ -129,12 +139,14 @@ body {
 	transition: all ease-in-out 100ms;
 }
 
-.ss-menu:hover img {
+.ss-menu:hover img,
+.ss-menu:focus-visible img {
 	transform: translate(-50%, -50%) scale(1.2);
 	transition: all ease-in-out 100ms;
 }
 
-.ss-menu:hover {
+.ss-menu:hover,
+.ss-menu:focus-visible {
 	background-color: #F4591E;
 	transition: all ease-in-out 100ms;
 }
@@ -164,6 +176,7 @@ body {
 
 .visible1 {
 	opacity: 1;
+	visibility: visible;
 	transform: translateY(75px);
 	transition: all ease-in-out 250ms;
 	transition-delay: 25ms;
@@ -172,6 +185,7 @@ body {
 
 .visible2 {
 	opacity: 1;
+	visibility: visible;
 	transform: translateY(150px);
 	transition: all ease-in-out 250ms;
 	transition-delay: 50ms;
@@ -180,6 +194,7 @@ body {
 
 .visible3 {
 	opacity: 1;
+	visibility: visible;
 	transform: translateY(225px);
 	transition: all ease-in-out 250ms;
 	transition-delay: 100ms;
@@ -188,6 +203,7 @@ body {
 
 .visible4 {
 	opacity: 1;
+	visibility: visible;
 	transform: translateY(300px);
 	transition: all ease-in-out 250ms;
 	transition-delay: 125ms;
@@ -196,10 +212,43 @@ body {
 
 .visible5 {
 	opacity: 1;
+	visibility: visible;
 	transform: translateY(375px);
 	transition: all ease-in-out 250ms;
 	transition-delay: 150ms;
 	z-index: 1;
+}
+
+/* Keyboard focus indicator (only shown for keyboard navigation) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+	outline: 2px solid #FEFEFE;
+	outline-offset: 3px;
+}
+
+/* Respect the "reduce motion" system setting */
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		transition-delay: 0ms !important;
+	}
+
+	.animatableY,
+	.animatableX,
+	.animatableOpacity {
+		opacity: 1;
+		transform: none;
+	}
 }
 
 section {
@@ -686,6 +735,12 @@ footer img {
 	width: 50px;
 	height: 50px;
 	cursor: pointer;
+}
+
+#upArrow img {
+	display: block;
+	width: 100%;
+	height: 100%;
 }
 
 #upArrow:hover {
