@@ -221,8 +221,7 @@ section {
 	min-height: 100vh;
 	max-height: 100vh;
 	color: #9fa0ac;
-	background-size: cover;
-	background: transparent url("../img/bcc-free-template-rock-hard.jpg") center;
+	background: transparent url("../img/bcc-free-template-rock-hard.jpg") center / cover no-repeat;
 }
 
 h1 {
