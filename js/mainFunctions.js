@@ -137,14 +137,14 @@ document.querySelector('.contactForm')?.addEventListener('submit', function (e) 
 	};
 	
 	if (data.checkRobot === '7') {
-		fetch('../datas/sendFormContact.php', {
+		fetch('datas/sendFormContact.php', {
 			method: 'POST',
 			headers: {'Content-Type': 'application/x-www-form-urlencoded'},
 			body: new URLSearchParams(data)
 		})
 			.then(response => response.text())
 			.then(html => {
-				document.querySelector('form').style.display = 'none';
+				this.style.display = 'none';
 				const messageForm = document.querySelector('#message-container');
 				messageForm.style.cssText = `
                 padding: 10px;
