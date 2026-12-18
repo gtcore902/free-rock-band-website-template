@@ -13,12 +13,6 @@ document.addEventListener('DOMContentLoaded', function () {
 	const fillTemplate = template => template.replace(/\{(\w+)\}/g, (match, key) => CONFIG[key] ?? match);
 	const getConfig = path => path.split('.').reduce((value, key) => value?.[key], CONFIG);
 
-	if (CONFIG.pageTitle) {
-		document.title = CONFIG.pageTitle;
-	}
-	if (CONFIG.pageDescription) {
-		document.querySelector('meta[name="description"]')?.setAttribute('content', CONFIG.pageDescription);
-	}
 	// Text content: <p data-config="bandName">...</p>
 	document.querySelectorAll('[data-config]').forEach(el => {
 		const value = getConfig(el.dataset.config);
@@ -37,6 +31,82 @@ document.addEventListener('DOMContentLoaded', function () {
 	document.querySelectorAll('[data-config-alt]').forEach(el => {
 		el.alt = fillTemplate(el.dataset.configAlt);
 	});
+});
+
+// Build the members cards and the shows list from config.js
+// (registered before the scroll animations so the new elements get animated too)
+document.addEventListener('DOMContentLoaded', function () {
+	const el = (tag, attributes = {}, children = []) => {
+		const node = document.createElement(tag);
+		Object.entries(attributes).forEach(([key, value]) => {
+			if (key === 'text') {
+				node.textContent = value;
+			} else {
+				node.setAttribute(key, value);
+			}
+		});
+		children.forEach(child => node.appendChild(child));
+		return node;
+	};
+	
+	// Members
+	const membersContainer = document.getElementById('members');
+	if (membersContainer && Array.isArray(CONFIG.members)) {
+		CONFIG.members.forEach(member => {
+			const content = [
+				el('img', {
+					src: member.photo,
+					loading: 'lazy',
+					width: '500',
+					height: '500',
+					alt: `${member.name}, ${member.role} of ${CONFIG.bandName}`
+				}),
+				el('p', {text: member.name}),
+				el('p', {text: member.role})
+			];
+			membersContainer.appendChild(member.link
+				? el('a', {class: 'card animatableY', href: member.link}, content)
+				: el('div', {class: 'card animatableY'}, content));
+		});
+	}
+	
+	// Shows: only upcoming ones, sorted by date
+	const toDate = iso => {
+		const [year, month, day] = iso.split('-').map(Number);
+		return new Date(year, month - 1, day);
+	};
+	const today = new Date();
+	today.setHours(0, 0, 0, 0);
+	const upcoming = (CONFIG.shows || [])
+		.filter(show => show.date && toDate(show.date) >= today)
+		.sort((a, b) => toDate(a.date) - toDate(b.date));
+	const locale = CONFIG.dateLocale || 'en-GB';
+	const noShow = CONFIG.noShowMessage || 'No upcoming show for now, stay tuned!';
+	
+	const table = document.getElementById('showsTable');
+	if (table) {
+		if (upcoming.length === 0) {
+			table.appendChild(el('tr', {class: 'animatableY'}, [el('td', {text: noShow})]));
+		}
+		upcoming.forEach(show => {
+			const venue = show.venueUrl
+				? el('a', {href: show.venueUrl, text: show.venue})
+				: document.createTextNode(show.venue);
+			table.appendChild(el('tr', {class: 'animatableY'}, [
+				el('td', {text: toDate(show.date).toLocaleDateString(locale)}),
+				el('td', {}, [el('span', {class: 'white'}, [venue]), el('br'), document.createTextNode(show.city || '')]),
+				el('td', {text: show.time || ''})
+			]));
+		});
+	}
+	
+	const nextShow = document.getElementById('nextShowText');
+	if (nextShow) {
+		const next = upcoming[0];
+		nextShow.textContent = next
+			? `${toDate(next.date).toLocaleDateString(locale, {day: '2-digit', month: '2-digit'})} | ${next.venue}${next.city ? ' - ' + next.city : ''}`
+			: noShow;
+	}
 });
 
 // Main menu
@@ -73,13 +143,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
 // Parallax effect
 document.addEventListener('DOMContentLoaded', function () {
-	if (!window.location.pathname.includes('mentions')) {
-		document.querySelectorAll('.rellax').forEach(el => {
+	const parallax = document.querySelectorAll('.rellax');
+	if (parallax.length && typeof Rellax === 'function') {
+		parallax.forEach(el => {
 			el.style.transform = 'translateX(-50%)';
 		});
-		if (typeof Rellax === 'function') {
-			new Rellax('.rellax');
-		}
+		new Rellax('.rellax');
 	}
 });
 
@@ -289,15 +358,3 @@ document.addEventListener('DOMContentLoaded', function () {
 	}
 });
 
-// Member cards: link to the band Instagram (social links themselves are real <a> tags)
-document.addEventListener('DOMContentLoaded', function () {
-	const instagram = CONFIG.social?.instagram;
-	if (!instagram) {
-		return;
-	}
-	document.querySelectorAll('.card').forEach(card => {
-		card.addEventListener('click', function () {
-			window.location.href = instagram;
-		});
-	});
-});

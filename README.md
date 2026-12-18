@@ -28,20 +28,27 @@ git clone https://github.com/gtcore902/free-rock-band-website-template.git
 
 ```js
 window.SITE_CONFIG = {
-	bandName: 'Your Band Name',
-	slogan: 'Rock shows',
-	city: 'New York',
-	foundedYear: '2020',
-	pageTitle: 'Your Band Name - Official website',
-	pageDescription: 'Official website of Your Band Name: shows, music and contact.',
-	contactEmail: { name: 'contact', domain: 'yourbandname.com' },
-	social: { facebook: 'https://facebook.com/', instagram: 'https://www.instagram.com/' },
-	clipName: 'Your clip name here',
-	copyrightYear: '2020'
+  bandName: 'Your Band Name',
+  slogan: 'Rock shows',
+  city: 'New York',
+  foundedYear: '2020',
+  contactEmail: { name: 'contact', domain: 'yourbandname.com' },
+  social: { facebook: 'https://facebook.com/', instagram: 'https://www.instagram.com/' },
+  members: [
+    { name: 'Greg', role: 'Guitars', photo: './img/guitar-rec.jpg', link: 'https://www.instagram.com/' },
+    // ...
+  ],
+  shows: [
+    { date: '2027-11-29', time: '9 pm', venue: 'Madison Square Garden', city: 'Manhattan', venueUrl: '' },
+    // ...
+  ],
+  clipName: 'Your clip name here',
+  copyrightYear: '2020',
+  legal: { publisherName: '...', publisherAddress: '...', hostName: '...' /* ... */ },
 };
 ```
 
-These values are automatically injected into the page (titles, texts, `alt` attributes, email, social links).
+These values are automatically injected into the page: texts, band members, shows (past ones are hidden automatically, the next one is displayed in the "Next show" section), email, social links and the legal notice page.
 
 :three: Edit **`datas/config.php`** to set up the contact and newsletter forms (server side, never visible to visitors):
 
@@ -54,11 +61,13 @@ return [
 ];
 ```
 
-:four: Update the content that is specific to your band directly in 'index.html':
+:four: Update directly in **`index.html`**:
 
-* band biography, members (names, instruments, photos)
-* show dates
+* the page title, description and social sharing preview (top of the file): social networks don't run JavaScript, so these values can't come from `config.js`
+* the band biography
 * your clip in the video tag
+
+:five: Check **`legal-notice.html`**: its values come from the `legal` block of `config.js`, adapt the texts to the rules of your country.
 
 That's all:exclamation:
 Deploy this code on your server.

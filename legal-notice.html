@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+	<meta charset="utf-8">
+	<title>Legal notice - Your Band Name</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="noindex, follow">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="css/style.css">
+	<link rel="icon" type="image/png" href="./img/guitarIcon.png"/>
+</head>
+<body>
+<!--
+	LEGAL NOTICE TEMPLATE
+	Most values come from the "legal" block of config.js.
+	This is a starting point, not legal advice: check the rules that apply in your country.
+-->
+<main class="legal">
+	<p><a href="index.html">⬅ Back to the website</a></p>
+	<h1>Legal notice</h1>
+
+	<h2>Publisher</h2>
+	<p>
+		This website is published by <strong data-config="legal.publisherName">Your Band Name</strong>,
+		<span data-config="legal.publisherAddress">address</span>.<br/>
+		Publication director: <span data-config="legal.publicationDirector">Firstname Lastname</span>.<br/>
+		Contact: <span id="insertMail"></span>
+	</p>
+
+	<h2>Hosting</h2>
+	<p>
+		This website is hosted by <strong data-config="legal.hostName">Your hosting provider</strong>,
+		<span data-config="legal.hostAddress">address</span>,
+		phone: <span data-config="legal.hostPhone">phone</span>.
+	</p>
+
+	<h2>Intellectual property</h2>
+	<p>
+		All content of this website (texts, photos, videos, logos, music) belongs to
+		<span data-config="bandName">Your Band Name</span> or is used with permission of its authors.
+		Any reproduction without prior written consent is forbidden.
+	</p>
+
+	<h2>Personal data</h2>
+	<p>
+		The contact form collects your name, phone number (optional), email address and message.
+		The newsletter form collects your email address.
+		This data is only used to answer your message or to send you news about the band.
+		It is sent by email to the band, is not stored in a database by this website,
+		and is never sold or given to third parties.
+	</p>
+	<p>
+		In accordance with the General Data Protection Regulation (GDPR), you can access, correct
+		or delete your data, or unsubscribe from the newsletter at any time, by writing to the email
+		address given above.
+	</p>
+
+	<h2>Cookies and third-party services</h2>
+	<p>
+		This website doesn't use cookies. To display the page, your browser loads the "Lato" font
+		from Google Fonts and a script from cdnjs (Cloudflare): these services receive your IP address.
+		The hosting provider may also keep technical logs (IP address, date, visited page) for security purposes.
+	</p>
+</main>
+
+<footer>
+	<p class="bolder" data-config="bandName">Your Band Name</p>
+	<p>Copyright <span data-config="copyrightYear">2020</span> | <a href="index.html">Home</a></p>
+</footer>
+
+<script defer src="config.js"></script>
+<script defer src="js/mainFunctions.js"></script>
+</body>
+</html>

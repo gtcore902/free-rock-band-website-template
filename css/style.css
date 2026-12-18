@@ -251,6 +251,40 @@ textarea:focus-visible {
 	}
 }
 
+/* Legal notice page (legal-notice.html) */
+.legal {
+	max-width: 900px;
+	margin: 0 auto;
+	padding: 50px 5%;
+}
+
+.legal h1 {
+	position: static;
+	width: auto;
+	transform: none;
+	opacity: 1;
+	-webkit-animation: none;
+	animation: none;
+	font-size: 2.5rem;
+	text-align: left;
+	text-shadow: none;
+}
+
+.legal h2 {
+	color: #F4591E;
+	font-size: 1.5rem;
+	margin-top: 40px;
+}
+
+.legal p {
+	margin: 20px 0;
+}
+
+.legal a {
+	color: #F4591E;
+	text-decoration: underline;
+}
+
 section {
 	min-height: 80vh;
 	padding: 50px 15% 50px 15%;
@@ -388,7 +422,6 @@ p.miniPara {
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
-	cursor: pointer;
 }
 
 .imgContent .card p {
@@ -402,7 +435,8 @@ p.miniPara {
 	color: #FEFEFE;
 }
 
-.imgContent .card::before {
+/* Instagram overlay, only on cards that have a link (see config.js members) */
+.imgContent a.card::before {
 	content: url("../img/instagram-min-white.svg");
 	position: absolute;
 	display: flex;
@@ -421,7 +455,8 @@ p.miniPara {
 	transition: all ease-in-out 150ms;
 }
 
-.imgContent .card:hover::before {
+.imgContent a.card:hover::before,
+.imgContent a.card:focus-visible::before {
 	opacity: 1;
 	transition: all ease-in-out 150ms;
 }
@@ -870,7 +905,7 @@ button[name=backSite] {
 		width: 90%;
 	}
 
-	.imgContent .card::before {
+	.imgContent a.card::before {
 		display: none;
 	}
 
