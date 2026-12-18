@@ -1,3 +1,29 @@
+// Site configuration (see config.js)
+const CONFIG = window.SITE_CONFIG || {};
+
+// Inject configuration values into the page
+document.addEventListener('DOMContentLoaded', function () {
+	const fillTemplate = template => template.replace(/\{(\w+)\}/g, (match, key) => CONFIG[key] ?? match);
+
+	if (CONFIG.pageTitle) {
+		document.title = CONFIG.pageTitle;
+	}
+	if (CONFIG.pageDescription) {
+		document.querySelector('meta[name="description"]')?.setAttribute('content', CONFIG.pageDescription);
+	}
+	// Text content: <p data-config="bandName">...</p>
+	document.querySelectorAll('[data-config]').forEach(el => {
+		const value = CONFIG[el.dataset.config];
+		if (value) {
+			el.textContent = value;
+		}
+	});
+	// Alt attributes: <img data-config-alt="{bandName} on Facebook">
+	document.querySelectorAll('[data-config-alt]').forEach(el => {
+		el.alt = fillTemplate(el.dataset.configAlt);
+	});
+});
+
 // Toggle class menu
 document.addEventListener('DOMContentLoaded', function () {
 	document.querySelector('.menu')?.addEventListener('click', function () {
@@ -59,8 +85,10 @@ document.addEventListener('DOMContentLoaded', function () {
 window.addEventListener('load', function () {
 	const divMail = document.getElementById('insertMail');
 	if (divMail) {
-		const name = 'contact';
-		const domain = 'yourbandname.com';
+		const {name, domain} = CONFIG.contactEmail || {};
+		if (!name || !domain) {
+			return;
+		}
 		const newAhref = document.createElement('a');
 		newAhref.href = `mailto:${name}@${domain}`;
 		newAhref.textContent = `${name}@${domain}`;
@@ -132,6 +160,71 @@ document.querySelector('.contactForm')?.addEventListener('submit', function (e) 
 	}
 });
 
+// Newsletter form
+document.addEventListener('DOMContentLoaded', function () {
+	const form = document.querySelector('.newsletterForm');
+	if (!form) {
+		return;
+	}
+	const emailInput = form.querySelector('#emailNews');
+	const robotBlock = form.querySelector('#hideNews');
+	const robotInput = form.querySelector('#checkRobotNews');
+	const help = form.querySelector('#helpMailNews');
+	const result = document.querySelector('#retourNewsFormulaire');
+	const submitBtn = form.querySelector('input[type="submit"]');
+
+	const showHelp = message => {
+		help.textContent = message;
+		help.setAttribute('aria-hidden', message ? 'false' : 'true');
+	};
+
+	// Display the anti robot check once the visitor starts typing an email
+	emailInput.addEventListener('focus', function () {
+		robotBlock.style.display = 'block';
+	});
+
+	form.addEventListener('submit', function (e) {
+		e.preventDefault();
+		robotBlock.style.display = 'block';
+
+		const email = emailInput.value.trim();
+		if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+			showHelp('Incorrect email address');
+			emailInput.focus();
+			return;
+		}
+		if (robotInput.value.trim() !== '7') {
+			showHelp('Incorrect result of the operation');
+			robotInput.focus();
+			return;
+		}
+		showHelp('');
+		submitBtn.disabled = true;
+
+		fetch('datas/sendFormSubscription.php', {
+			method: 'POST',
+			headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+			body: new URLSearchParams({mail: email, checkRobot: robotInput.value.trim()})
+		})
+			.then(response => {
+				if (!response.ok) {
+					throw new Error(`HTTP ${response.status}`);
+				}
+				return response.text();
+			})
+			.then(html => {
+				form.style.display = 'none';
+				result.innerHTML = html;
+				result.setAttribute('aria-hidden', 'false');
+			})
+			.catch(error => {
+				console.error('Newsletter subscription failed:', error);
+				showHelp('There seems to be a problem, please try again later.');
+				submitBtn.disabled = false;
+			});
+	});
+});
+
 // Handle animations on scroll
 window.addEventListener('scroll', function () {
 	const sizePage = window.innerHeight;
@@ -171,11 +264,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
 // Social icons
 document.addEventListener('DOMContentLoaded', function () {
+	const socialLinks = CONFIG.social || {};
+
 	// Locations
 	const cards = document.querySelectorAll('.card');
 	cards.forEach(card => {
 		card.addEventListener('click', function () {
-			window.location.href = 'https://www.instagram.com/';
+			window.location.href = socialLinks.instagram;
 		});
 	});
 	
@@ -184,7 +279,7 @@ document.addEventListener('DOMContentLoaded', function () {
 	facebookLinks.forEach(facebook => {
 		facebook.addEventListener('click', function (event) {
 			event.preventDefault();
-			window.location.href = 'https://facebook.com/';
+			window.location.href = socialLinks.facebook;
 		});
 	});
 	
@@ -192,7 +287,7 @@ document.addEventListener('DOMContentLoaded', function () {
 	instagramLinks.forEach(instagram => {
 		instagram.addEventListener('click', function (event) {
 			event.preventDefault();
-			window.location.href = 'https://www.instagram.com/';
+			window.location.href = socialLinks.instagram;
 		});
 	});
 });
