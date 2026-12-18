@@ -72,17 +72,8 @@ document.addEventListener('DOMContentLoaded', function () {
 		document.querySelectorAll('.rellax').forEach(el => {
 			el.style.transform = 'translateX(-50%)';
 		});
-		new Rellax('.rellax');
-	}
-});
-
-// Lazy loading function
-document.addEventListener('DOMContentLoaded', function () {
-	if (!window.location.pathname.includes('mentions')) {
-		if (typeof lazyload === 'function') {
-			lazyload();
-		} else {
-			console.warn('Lazyload is undefined !');
+		if (typeof Rellax === 'function') {
+			new Rellax('.rellax');
 		}
 	}
 });
@@ -251,16 +242,25 @@ document.addEventListener('DOMContentLoaded', function () {
 	});
 });
 
-// Handle animations on scroll
-window.addEventListener('scroll', function () {
-	const sizePage = window.innerHeight;
-	const trigger = 100;
-	
-	document.querySelectorAll('.animatableY, .animatableX, .animatableOpacity').forEach(el => {
-		if (el.getBoundingClientRect().top + trigger <= sizePage) {
-			el.classList.add('showed');
-		}
-	});
+// Handle animations on scroll: show elements once they enter the viewport
+document.addEventListener('DOMContentLoaded', function () {
+	const animated = document.querySelectorAll('.animatableY, .animatableX, .animatableOpacity');
+
+	if (!('IntersectionObserver' in window)) {
+		animated.forEach(el => el.classList.add('showed'));
+		return;
+	}
+
+	const observer = new IntersectionObserver(entries => {
+		entries.forEach(entry => {
+			if (entry.isIntersecting) {
+				entry.target.classList.add('showed');
+				observer.unobserve(entry.target);
+			}
+		});
+	}, {rootMargin: '0px 0px -100px 0px'}); // trigger 100px before the bottom of the screen
+
+	animated.forEach(el => observer.observe(el));
 });
 
 // Scroll Up Button

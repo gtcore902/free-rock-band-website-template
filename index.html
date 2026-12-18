@@ -6,9 +6,10 @@
 	<meta name="description" content="Your description.">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="robots" content="index, follow">
-	<!-- Google fonts -->
-	<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
-		  rel="stylesheet">
+	<!-- Google fonts: only the weights used in css/style.css -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
 	<link rel="stylesheet" href="css/style.css">
 	<!-- Flaticon -->
 	<link rel="icon" type="image/png" href="./img/guitarIcon.png"/>
@@ -125,29 +126,20 @@
 	</p>
 	<div class="imgContent">
 		<div class="card animatableY">
-			<img class="lazyload" src="./img/guitar-rec-blur.jpg" data-src="./img/guitar-rec.jpg"
+			<img src="./img/guitar-rec.jpg" loading="lazy" width="500" height="500"
 				 alt="Guitarist Your Band Name" data-config-alt="Guitarist {bandName}">
-			<noscript>
-				<img src="./img/guitar-rec.jpg" alt="Guitarist Your Band Name" data-config-alt="Guitarist {bandName}">
-			</noscript>
 			<p>Greg</p>
 			<p>Guitars</p>
 		</div>
 		<div class="card animatableY">
-			<img class="lazyload" src="./img/drums-rec-blur.jpg" data-src="./img/drums-rec.jpg"
+			<img src="./img/drums-rec.jpg" loading="lazy" width="500" height="500"
 				 alt="Drummer Your Band Name" data-config-alt="Drummer {bandName}">
-			<noscript>
-				<img src="./img/drums-rec.jpg" alt="Drummer Your Band Name" data-config-alt="Drummer {bandName}">
-			</noscript>
 			<p>Charly</p>
 			<p>Drums</p>
 		</div>
 		<div class="card animatableY">
-			<img class="lazyload" src="./img/bass-rec-blur.jpg" data-src="./img/bass-rec.jpg"
+			<img src="./img/bass-rec.jpg" loading="lazy" width="500" height="500"
 				 alt="Bassist Your Band Name" data-config-alt="Bassist {bandName}">
-			<noscript>
-				<img src="./img/bass-rec.jpg" alt="Bassist Your Band Name" data-config-alt="Bassist {bandName}">
-			</noscript>
 			<p>Jim</p>
 			<p>Bass - Keyboards</p>
 		</div>
@@ -300,12 +292,6 @@
 	<p>Copyright <span data-config="copyrightYear">2020</span> | <a href="#">Legal Notice</a></p>
 </footer>
 
-<!-- Lazyload-->
-<script defer src="https://cdn.jsdelivr.net/npm/lazyload@2.0.0-rc.2/lazyload.js" crossorigin></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.2.6/gsap.min.js" crossorigin></script>
-<script defer src="//cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.7/ScrollMagic.min.js" crossorigin></script>
-<script defer src="//cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.7/plugins/debug.addIndicators.min.js"
-		crossorigin></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/rellax/1.12.1/rellax.min.js" crossorigin></script>
 <!-- Site configuration: edit config.js to customize the site -->
 <script defer src="config.js"></script>
